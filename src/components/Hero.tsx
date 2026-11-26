@@ -7,22 +7,22 @@ export const Hero: React.FC = () => {
   return (
     <section
       id="hero"
-      className="relative min-h-[90vh] sm:min-h-screen flex flex-col items-center justify-center overflow-hidden pt-20 pb-16 px-4 w-full"
+      className="relative h-[100dvh] min-h-[100dvh] w-full flex flex-col items-center justify-center overflow-hidden px-4 pt-16 pb-12 sm:pt-20 sm:pb-16 select-none"
     >
       {/* Background ambient lighting */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[850px] h-[340px] sm:h-[550px] bg-gradient-to-tr from-white/[0.03] via-neutral-600/[0.04] to-transparent rounded-full blur-3xl pointer-events-none" />
 
       {/* Center Typography & CTAs (Unobstructed in the center) */}
-      <div className="relative z-20 flex flex-col items-center text-center max-w-3xl mx-auto pointer-events-auto select-none mt-4 sm:mt-6 px-2 w-full">
+      <div className="relative z-20 flex flex-col items-center text-center w-full max-w-6xl mx-auto pointer-events-auto select-none mt-2 sm:mt-4 px-2">
         {/* "Hello, I'm" with vertical fade gradient */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="-mb-1 sm:-mb-5 md:-mb-8 z-10"
+          className="-mb-1 sm:-mb-3 md:-mb-5 z-10"
         >
           <span
-            className="text-5xl xs:text-6xl sm:text-8xl md:text-9xl lg:text-[10rem] tracking-tight bg-gradient-to-b from-white via-neutral-300 to-neutral-700/60 bg-clip-text text-transparent uppercase leading-none"
+            className="text-4xl xs:text-5xl sm:text-7xl md:text-8xl lg:text-9xl tracking-tight bg-gradient-to-b from-white via-neutral-300 to-neutral-700/60 bg-clip-text text-transparent uppercase leading-none whitespace-nowrap"
             style={{
               fontFamily: '"Mango Grotesque", sans-serif',
               fontWeight: 400,
@@ -32,12 +32,12 @@ export const Hero: React.FC = () => {
           </span>
         </motion.div>
 
-        {/* Big Name in Mango Grotesque bold/black */}
+        {/* Big Name in Mango Grotesque bold/black - locked to a single line */}
         <motion.h1
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.1 }}
-          className="text-6xl xs:text-7xl sm:text-9xl md:text-[13rem] lg:text-[16rem] xl:text-[18rem] leading-[0.8] font-black uppercase tracking-tight text-white drop-shadow-[0_20px_40px_rgba(0,0,0,0.95)] max-w-full break-words"
+          className="text-[14.5vw] sm:text-[13vw] md:text-[12vw] lg:text-[11vw] xl:text-[11.5rem] 2xl:text-[13rem] leading-[0.82] font-black uppercase tracking-tight text-white drop-shadow-[0_20px_40px_rgba(0,0,0,0.95)] whitespace-nowrap"
           style={{
             fontFamily: '"Mango Grotesque", sans-serif',
             fontWeight: 900,
@@ -51,7 +51,7 @@ export const Hero: React.FC = () => {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.25 }}
-          className="mt-5 sm:mt-8 text-xs sm:text-sm md:text-base text-neutral-300 max-w-md font-normal leading-relaxed drop-shadow-md px-2"
+          className="mt-4 sm:mt-6 text-xs sm:text-sm md:text-base text-neutral-300 max-w-md mx-auto font-normal leading-relaxed drop-shadow-md px-2"
         >
           {SITE_DATA.hero.tagline}
         </motion.p>
@@ -61,7 +61,7 @@ export const Hero: React.FC = () => {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.35 }}
-          className="mt-6 sm:mt-9 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto"
+          className="mt-5 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto"
         >
           {/* Direct Inquiry Button */}
           <a
