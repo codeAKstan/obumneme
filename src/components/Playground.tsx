@@ -4,9 +4,9 @@ import { SITE_DATA } from '../data';
 
 export const Playground: React.FC = () => {
   return (
-    <section id="playground" className="relative py-28 px-4 sm:px-8 max-w-7xl mx-auto overflow-hidden">
+    <section id="playground" className="relative py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto overflow-hidden">
       {/* Header */}
-      <div className="flex flex-col items-start mb-16 max-w-3xl">
+      <div className="flex flex-col items-start mb-12 sm:mb-16 max-w-3xl">
         <div className="flex items-center gap-2 mb-3">
           <span className="w-2 h-2 rounded-full bg-pink-400" />
           <span className="text-xs font-mono uppercase tracking-widest text-neutral-400">
@@ -15,14 +15,14 @@ export const Playground: React.FC = () => {
         </div>
 
         <h2
-          className="text-5xl sm:text-7xl md:text-8xl font-black uppercase text-white tracking-tight leading-none"
+          className="text-4xl xs:text-5xl sm:text-7xl md:text-8xl font-black uppercase text-white tracking-tight leading-none"
           style={{ fontFamily: '"Mango Grotesque", sans-serif' }}
         >
           Pixels At Play
         </h2>
 
         <p
-          className="text-xl sm:text-2xl text-neutral-300 mt-2 font-medium"
+          className="text-base sm:text-2xl text-neutral-300 mt-2 font-medium"
           style={{ fontFamily: '"Delight", sans-serif' }}
         >
           Explorations, Experiments, and Escapades
@@ -30,7 +30,7 @@ export const Playground: React.FC = () => {
       </div>
 
       {/* Responsive masonry / grid showcase */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         {SITE_DATA.playground.map((item, index) => (
           <motion.div
             key={item.id}

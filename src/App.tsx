@@ -36,13 +36,13 @@ export const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#0b0b0b] text-[#efefef] selection:bg-white selection:text-black">
+    <div className="relative min-h-screen w-full overflow-x-hidden bg-[#0b0b0b] text-[#efefef] selection:bg-white selection:text-black">
       {/* Fixed badges & navigation */}
       <AwwwardsBadge />
       <Navbar />
 
       {/* Main page content sections */}
-      <main className="relative z-10 flex flex-col">
+      <main className="relative z-10 flex flex-col w-full overflow-x-hidden">
         <Hero />
         <VisualStrip />
         <About />

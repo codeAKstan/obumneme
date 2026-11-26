@@ -8,9 +8,9 @@ export const FeaturedWork: React.FC = () => {
   const displayedProjects = showAll ? SITE_DATA.projects : SITE_DATA.projects.slice(0, 3);
 
   return (
-    <section id="work" className="relative py-28 px-4 sm:px-8 max-w-7xl mx-auto">
+    <section id="work" className="relative py-20 sm:py-28 px-3 sm:px-8 max-w-7xl mx-auto overflow-hidden">
       {/* Section Header */}
-      <div className="flex flex-col items-start mb-16 max-w-3xl">
+      <div className="flex flex-col items-start mb-12 sm:mb-16 max-w-3xl">
         <div className="flex items-center gap-2 mb-3">
           <span className="w-2 h-2 rounded-full bg-blue-400" />
           <span className="text-xs font-mono uppercase tracking-widest text-neutral-400">
@@ -19,22 +19,22 @@ export const FeaturedWork: React.FC = () => {
         </div>
 
         <h2
-          className="text-5xl sm:text-7xl md:text-8xl font-black uppercase text-white tracking-tight leading-none"
+          className="text-4xl xs:text-5xl sm:text-7xl md:text-8xl font-black uppercase text-white tracking-tight leading-none"
           style={{ fontFamily: '"Mango Grotesque", sans-serif' }}
         >
           Beyond Aesthetics
         </h2>
 
         <p
-          className="text-xl sm:text-2xl text-neutral-300 mt-2 font-medium"
+          className="text-base sm:text-2xl text-neutral-300 mt-2 font-medium"
           style={{ fontFamily: '"Delight", sans-serif' }}
         >
           Shaping strategy, systems & scalable solutions
         </p>
 
         {/* Heads-up note banner */}
-        <div className="mt-6 p-4 rounded-none bg-neutral-900/70 border border-white/10 backdrop-blur-md flex items-start gap-3">
-          <span className="text-sm font-bold text-amber-400 uppercase tracking-wider shrink-0 mt-0.5">
+        <div className="mt-5 sm:mt-6 p-3.5 sm:p-4 rounded-none bg-neutral-900/70 border border-white/10 backdrop-blur-md flex items-start gap-2.5 sm:gap-3">
+          <span className="text-xs sm:text-sm font-bold text-amber-400 uppercase tracking-wider shrink-0 mt-0.5">
             Heads-up:
           </span>
           <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
@@ -44,7 +44,7 @@ export const FeaturedWork: React.FC = () => {
       </div>
 
       {/* Projects List */}
-      <div className="space-y-24 sm:space-y-32">
+      <div className="space-y-16 sm:space-y-28 md:space-y-32">
         <AnimatePresence mode="popLayout">
           {displayedProjects.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
@@ -53,7 +53,7 @@ export const FeaturedWork: React.FC = () => {
       </div>
 
       {/* Toggle More Projects Button */}
-      <div className="flex justify-center pt-16">
+      <div className="flex justify-center pt-12 sm:pt-16">
         <button
           onClick={() => {
             const nextState = !showAll;
@@ -63,7 +63,7 @@ export const FeaturedWork: React.FC = () => {
               if (el) el.scrollIntoView({ behavior: 'smooth' });
             }
           }}
-          className="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-white/5 hover:bg-white text-neutral-200 hover:text-black border border-white/10 hover:border-white text-sm font-semibold transition-all duration-300 shadow-xl hover:shadow-[0_0_35px_rgba(255,255,255,0.25)] hover:scale-105 cursor-pointer"
+          className="group inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white/5 hover:bg-white text-neutral-200 hover:text-black border border-white/10 hover:border-white text-xs sm:text-sm font-semibold transition-all duration-300 shadow-xl hover:shadow-[0_0_35px_rgba(255,255,255,0.25)] hover:scale-105 cursor-pointer w-full sm:w-auto"
         >
           <span>
             {showAll
@@ -95,14 +95,14 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.8 }}
-      className="group relative rounded-none bg-neutral-950/70 border border-white/10 hover:border-white/20 transition-all duration-500 overflow-hidden p-6 sm:p-10 shadow-2xl backdrop-blur-md"
+      className="group relative rounded-none bg-neutral-950/70 border border-white/10 hover:border-white/20 transition-all duration-500 overflow-hidden p-4 sm:p-8 md:p-10 shadow-2xl backdrop-blur-md"
     >
       {/* Top Meta info */}
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4 sm:mb-6">
+        <div className="flex items-center gap-2 sm:gap-3">
           {project.badge ? (
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs sm:text-sm font-medium">
-              <Award className="w-4 h-4 text-amber-400" />
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs sm:text-sm font-medium">
+              <Award className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400" />
               <span>{project.badge}</span>
             </div>
           ) : (
@@ -122,22 +122,22 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
           href={project.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/5 hover:bg-white text-neutral-300 hover:text-black border border-white/10 text-xs sm:text-sm font-semibold transition-all duration-300 group/btn"
+          className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/5 hover:bg-white text-neutral-300 hover:text-black border border-white/10 text-xs sm:text-sm font-semibold transition-all duration-300 group/btn"
         >
           <span>Explore Case Study</span>
-          <ArrowUpRight className="w-4 h-4 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
+          <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
         </a>
       </div>
 
       {/* Main Title */}
       <h3
-        className="text-2xl sm:text-4xl md:text-5xl font-semibold text-white tracking-tight leading-tight mb-4 group-hover:text-neutral-100 transition-colors"
+        className="text-lg xs:text-xl sm:text-3xl md:text-5xl font-semibold text-white tracking-tight leading-snug mb-3 sm:mb-4 group-hover:text-neutral-100 transition-colors"
         style={{ fontFamily: '"Delight", sans-serif' }}
       >
         {project.title}
       </h3>
 
-      <p className="text-sm sm:text-base text-neutral-400 max-w-3xl mb-8 leading-relaxed">
+      <p className="text-xs sm:text-base text-neutral-400 max-w-3xl mb-6 sm:mb-8 leading-relaxed">
         {project.description}
       </p>
 
@@ -174,11 +174,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
       </div>
 
       {/* Tags row */}
-      <div className="flex flex-wrap items-center gap-2 mt-6">
+      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-5 sm:mt-6">
         {project.tags.map((tag) => (
           <span
             key={tag}
-            className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-neutral-400 font-mono tracking-wide"
+            className="px-2.5 sm:px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs text-neutral-400 font-mono tracking-wide"
           >
             {tag}
           </span>

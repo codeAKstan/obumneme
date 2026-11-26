@@ -20,7 +20,8 @@ export const PhysicsSandbox: React.FC = () => {
     const { Engine, World, Bodies, Mouse, MouseConstraint, Runner } = Matter;
 
     const width = sceneRef.current.clientWidth;
-    const height = 480;
+    const isMobile = width < 640;
+    const height = isMobile ? 380 : 480;
 
     const engine = Engine.create({
       gravity: { x: 0, y: 0.8, scale: 0.001 }
@@ -39,14 +40,15 @@ export const PhysicsSandbox: React.FC = () => {
     const newItems: typeof items = [];
     bodiesRef.current.clear();
 
+    const cardWidth = isMobile ? 112 : 140;
+    const cardHeight = isMobile ? 44 : 54;
+
     SITE_DATA.physicsStickers.forEach((st, idx) => {
-      const x = (width / (SITE_DATA.physicsStickers.length + 1)) * (idx + 1) + (Math.random() * 40 - 20);
-      const y = Math.random() * -300 - 50;
-      const cardWidth = 140;
-      const cardHeight = 54;
+      const x = (width / (SITE_DATA.physicsStickers.length + 1)) * (idx + 1) + (Math.random() * 30 - 15);
+      const y = Math.random() * -250 - 40;
 
       const body = Bodies.rectangle(x, y, cardWidth, cardHeight, {
-        chamfer: { radius: 24 },
+        chamfer: { radius: isMobile ? 18 : 24 },
         restitution: 0.6,
         friction: 0.1,
         frictionAir: 0.02,
@@ -147,11 +149,11 @@ export const PhysicsSandbox: React.FC = () => {
       {/* Physics Container Box */}
       <div
         ref={sceneRef}
-        className="relative w-full h-[480px] rounded-3xl bg-neutral-950/60 border border-white/10 overflow-hidden shadow-2xl select-none cursor-grab active:cursor-grabbing backdrop-blur-md"
+        className="relative w-full h-[360px] sm:h-[480px] rounded-3xl bg-neutral-950/60 border border-white/10 overflow-hidden shadow-2xl select-none cursor-grab active:cursor-grabbing backdrop-blur-md touch-none"
       >
         {/* Subtle grid background */}
         <div className="absolute inset-0 bg-noise opacity-40 pointer-events-none" />
-        <div className="absolute bottom-4 left-6 text-xs font-mono text-neutral-600 pointer-events-none">
+        <div className="absolute bottom-3 sm:bottom-4 left-4 sm:left-6 text-[10px] sm:text-xs font-mono text-neutral-600 pointer-events-none">
           Click and drag any badge • Real-time 2D Rigid Body Physics (Matter.js)
         </div>
 
@@ -164,12 +166,12 @@ export const PhysicsSandbox: React.FC = () => {
               left: `${item.x}px`,
               top: `${item.y}px`,
               transform: `translate(-50%, -50%) rotate(${item.angle}rad)`,
-              width: '140px',
-              height: '54px',
+              width: typeof window !== 'undefined' && window.innerWidth < 640 ? '112px' : '140px',
+              height: typeof window !== 'undefined' && window.innerWidth < 640 ? '44px' : '54px',
             }}
-            className="flex items-center gap-2.5 px-3 py-2 rounded-full bg-[#181818] border border-white/15 shadow-[0_8px_20px_rgba(0,0,0,0.6)] pointer-events-none hover:border-white/30 transition-colors"
+            className="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full bg-[#181818] border border-white/15 shadow-[0_8px_20px_rgba(0,0,0,0.6)] pointer-events-none hover:border-white/30 transition-colors"
           >
-            <div className="w-7 h-7 rounded-full overflow-hidden bg-black/40 flex-shrink-0 flex items-center justify-center p-0.5 border border-white/10">
+            <div className="w-5 h-5 sm:w-7 sm:h-7 rounded-full overflow-hidden bg-black/40 flex-shrink-0 flex items-center justify-center p-0.5 border border-white/10">
               <img
                 src={item.img}
                 alt={item.label}
@@ -179,7 +181,7 @@ export const PhysicsSandbox: React.FC = () => {
                 }}
               />
             </div>
-            <span className="text-xs font-semibold text-white truncate font-sans">
+            <span className="text-[11px] sm:text-xs font-semibold text-white truncate font-sans">
               {item.label}
             </span>
           </div>

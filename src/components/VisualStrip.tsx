@@ -13,8 +13,8 @@ export const VisualStrip: React.FC = () => {
   ];
 
   return (
-    <div className="relative w-full overflow-hidden py-10 opacity-70 hover:opacity-100 transition-opacity duration-500">
-      <div className="flex gap-6 w-max animate-marquee">
+    <div className="relative w-full max-w-full overflow-hidden py-8 sm:py-10 opacity-70 hover:opacity-100 transition-opacity duration-500">
+      <div className="flex gap-4 sm:gap-6 w-max animate-marquee">
         {[...images, ...images].map((src, i) => (
           <div
             key={i}
