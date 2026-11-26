@@ -31,11 +31,11 @@ export const About: React.FC = () => {
             {/* Image */}
             <div className="relative aspect-[4/5] w-full overflow-hidden bg-neutral-950">
               <img
-                src="/assets/profile-mock.jpg"
+                src="/assets/obum.jpg"
                 alt="Obumneme Anigbo"
-                className="w-full h-full object-cover object-top group-hover:scale-105 transition-all duration-700 filter grayscale contrast-110 group-hover:grayscale-0"
+                className="w-full h-full object-cover object-center group-hover:scale-105 transition-all duration-700 brightness-[1.03]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 via-35% to-transparent pointer-events-none" />
 
               {/* Status pill inside photo */}
               <div className="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[11px] text-white font-medium">
